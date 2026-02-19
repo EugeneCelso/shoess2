@@ -485,10 +485,19 @@ class _MainAppState extends State<MainApp> {
   List<Map<String, dynamic>> cartItems = [];
   List<Map<String, dynamic>> orderHistory = [];
 
+  // ✅ ADD: Tab controller to programmatically switch tabs
+  final CupertinoTabController _tabController = CupertinoTabController();
+
   @override
   void initState() {
     super.initState();
     _loadData();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose(); // ✅ Clean up controller
+    super.dispose();
   }
 
   void _loadData() {
@@ -587,9 +596,18 @@ class _MainAppState extends State<MainApp> {
     });
   }
 
+  // ✅ ADD: Method to switch to Orders tab
+  void _navigateToOrders() {
+    // Reload data to ensure we have the latest orders
+    _loadData();
+    // Switch to Orders tab (index 2)
+    _tabController.index = 2;
+  }
+
   @override
   Widget build(BuildContext context) {
     return CupertinoTabScaffold(
+      controller: _tabController, // ✅ ADD: Attach the controller
       tabBar: CupertinoTabBar(
         backgroundColor: isDark ? Color(0xFF1C1C1E) : CupertinoColors.white,
         activeColor: isDark ? CupertinoColors.white : CupertinoColors.black,
@@ -675,6 +693,7 @@ class _MainAppState extends State<MainApp> {
               onClearCart: clearCart,
               onOrderPlaced: addToOrderHistory,
               isDark: isDark,
+              onNavigateToOrders: _navigateToOrders, // ✅ ADD: Pass the callback
             );
           case 2:
             return OrdersPage(

@@ -360,31 +360,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 },
               ),
               tiles(
-                CupertinoIcons.location_fill,
-                'Shipping Address',
-                Icon(
-                  CupertinoIcons.chevron_forward,
-                  color: CupertinoColors.systemGrey3,
-                  size: 20,
-                ),
-                Color(0xFF34C759),
-                    () {
-                  showCupertinoDialog(
-                    context: context,
-                    builder: (context) => CupertinoAlertDialog(
-                      title: Text('Shipping Address'),
-                      content: Text('San Nicolas, Sta Ana, PH\n+63 961 605 7988'),
-                      actions: [
-                        CupertinoDialogAction(
-                          child: Text('OK'),
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              tiles(
                 CupertinoIcons.creditcard_fill,
                 'Payment Methods',
                 Icon(

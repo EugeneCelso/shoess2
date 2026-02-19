@@ -198,7 +198,7 @@ class AboutPage extends StatelessWidget {
                     _buildFeature('✓', 'Fast & Secure Checkout'),
                     _buildFeature('✓', 'Real-time Order Tracking'),
                     _buildFeature('✓', 'Purchase History & Delivery Details'),
-                    _buildFeature('✓', 'Free Shipping on Orders Over ₱5000'),
+                    _buildFeature('✓', 'Free Shipping on every Orders'),
                     _buildFeature('✓', '30-Day Return Policy'),
                     _buildFeature('✓', '24/7 Customer Support'),
                   ],
